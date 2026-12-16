@@ -1,0 +1,55 @@
+/* ============================================================================
+   The import order is load-bearing.
+
+   `layer(components)` on riley.css is NOT optional. Tailwind v4 puts its
+   utilities in `@layer utilities`; unlayered rules beat every layered rule
+   regardless of specificity, so an unlayered `.rl-h1 { margin: 0 }` would
+   silently kill `mt-8` at every call site — no error, and the page still looks
+   plausible. See the skill's references/pitfalls.md §1.
+
+   With the layer in place, `components` is declared ahead of `utilities`, so a
+   recipe is the default and a layout utility at the call site overrides it.
+
+   Tailwind v4 is CSS-first: there is deliberately no `@theme` block here. Every
+   colour comes from tokens.css and Tailwind supplies layout utilities only.
+
+   DEV-ONLY GOTCHA, MEASURED IN THIS PROJECT: Turbopack compiles both imports
+   below correctly but does not WATCH them. Editing `styles/tokens.css` or
+   `styles/riley.css` triggers no rebuild — the browser keeps serving the
+   previous CSS with no error and the page still looks plausible, which is the
+   same failure shape as an unlayered stylesheet and just as easy to misread as
+   "my rule isn't applying".
+
+   The change is picked up as soon as anything else invalidates the graph, so
+   the workaround is to touch THIS file (or restart `next dev`) after editing
+   either of them. It affects the dev server only; `next build` reads both from
+   disk every time.
+   ========================================================================= */
+
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/riley.css" layer(components);
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* No accent is hard-coded here. `:focus-visible` and `::selection` are the
+     usual offenders for a global base rule that quietly overrides the system;
+     both live in riley.css §16 instead, reading tokens. */
+  body {
+    background: var(--rl-canvas);
+    color: var(--rl-body);
+    font-family: var(--rl-font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Desktop-only by decision, not by omission: this app sets a floor rather
+     than adding breakpoints, so a narrow window scrolls instead of reflowing
+     into a layout nobody designed. */
+  body > * {
+    min-width: var(--rl-container);
+  }
+}

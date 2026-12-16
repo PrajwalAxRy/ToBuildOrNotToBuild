@@ -1,0 +1,18 @@
+<!--
+  The brand mark, at favicon scale: the same ring-with-a-centre as the header
+  wordmark, reduced until it survives 16px.
+
+  The two hex values here mirror --rl-action (#1A1714) and --rl-accent (#F05A28)
+  from styles/tokens.css. They are literals because this is a standalone image
+  asset that no stylesheet reaches — an SVG file cannot read a custom property
+  defined on the document. If either token changes, change it here too; nothing
+  will warn you.
+
+  The accent is a MARK here, which is one of its three legitimate jobs, and it
+  is the only place in the product where it sits inside a filled shape.
+-->
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="14" fill="#1A1714" />
+  <circle cx="32" cy="32" r="17" stroke="#FFFFFF" stroke-width="5" />
+  <circle cx="32" cy="32" r="7.5" fill="#F05A28" />
+</svg>
