@@ -1,0 +1,1348 @@
+/* ============================================================================
+   RILEY — component recipes
+   ----------------------------------------------------------------------------
+   IMPORTED INTO @layer components from app/globals.css. Not unlayered.
+
+   Unlayered, a `.rl-card { margin: 0 }` silently beats every Tailwind spacing
+   utility on the same element regardless of specificity. It produces no error
+   and the page still looks plausible, so it is only ever caught by measuring a
+   computed style. See the skill's references/pitfalls.md §1.
+
+   Tailwind is for LAYOUT ONLY — flex, grid, spacing, sizing. Every colour,
+   border, shadow and type value in this file reads a token. No literals.
+
+   §1–§17 are the system's shipped recipes. §18–§21 are additions this app
+   needed; each says why it exists and what it would have been otherwise.
+   ========================================================================= */
+
+/* ============================================================================
+   1. TYPE
+   These exist so a component always has a token-backed way to say a size.
+   `text-[15px]` is the leak that puts an unnamed step into the system.
+
+   WEIGHT DECISION, ONCE, FOR EVERY PAGE: the hero is --rl-w-semibold (600),
+   not 700. The skill calls this a genuine coin-flip. 600 is chosen because
+   this page argues for restraint — a product whose entire pitch is "no verdict,
+   no score" should not shout its own headline.
+   ========================================================================= */
+
+.rl-display {
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-display);
+  font-weight: var(--rl-w-semibold);
+  letter-spacing: var(--rl-tracking-display);
+  line-height: var(--rl-leading-display);
+  color: var(--rl-ink);
+  text-wrap: balance;
+}
+
+.rl-h1 {
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-h1);
+  font-weight: var(--rl-w-semibold);
+  letter-spacing: var(--rl-tracking-tight);
+  line-height: var(--rl-leading-tight);
+  color: var(--rl-ink);
+  text-wrap: balance;
+}
+
+.rl-h2 {
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-h2);
+  font-weight: var(--rl-w-semibold);
+  letter-spacing: var(--rl-tracking-tight);
+  line-height: var(--rl-leading-tight);
+  color: var(--rl-ink);
+}
+
+.rl-h3 {
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-h3);
+  font-weight: var(--rl-w-semibold);
+  letter-spacing: var(--rl-tracking-snug);
+  line-height: var(--rl-leading-snug);
+  color: var(--rl-ink);
+}
+
+.rl-lead {
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-lead);
+  font-weight: var(--rl-w-regular);
+  letter-spacing: var(--rl-tracking-snug);
+  line-height: var(--rl-leading-lead);
+  color: var(--rl-body);
+  text-wrap: pretty;
+}
+
+.rl-sub {
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-sub);
+  font-weight: var(--rl-w-regular);
+  letter-spacing: var(--rl-tracking-snug);
+  line-height: var(--rl-leading-snug);
+  color: var(--rl-body);
+}
+
+.rl-body {
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-body-size);
+  font-weight: var(--rl-w-regular);
+  letter-spacing: var(--rl-tracking-snug);
+  line-height: var(--rl-leading-body);
+  color: var(--rl-body);
+  text-wrap: pretty;
+}
+
+.rl-sm {
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-sm);
+  font-weight: var(--rl-w-regular);
+  letter-spacing: var(--rl-tracking-snug);
+  line-height: var(--rl-leading-snug);
+  color: var(--rl-body);
+}
+
+.rl-xs {
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-xs);
+  font-weight: var(--rl-w-regular);
+  letter-spacing: var(--rl-tracking-snug);
+  line-height: var(--rl-leading-snug);
+  color: var(--rl-body);
+}
+
+/* The metadata layer. Never carries a sentence — uppercase mono at sentence
+   length is unreadable. If your mono string has a verb in it, use sans. */
+.rl-meta,
+.rl-meta-sm,
+.rl-meta-xs {
+  font-family: var(--rl-font-mono);
+  font-weight: var(--rl-w-medium);
+  letter-spacing: var(--rl-tracking-meta);
+  line-height: var(--rl-leading-meta);
+  text-transform: uppercase;
+  color: var(--rl-muted);
+}
+.rl-meta {
+  font-size: var(--rl-meta);
+}
+.rl-meta-sm {
+  font-size: var(--rl-meta-sm);
+}
+.rl-meta-xs {
+  font-size: var(--rl-meta-xs);
+}
+
+/* Figure numerals. Mono so digits are tabular; a number is not a heading, so
+   it never takes the display tier's tracking. */
+.rl-fig-xl,
+.rl-fig-lg,
+.rl-fig-md,
+.rl-fig-sm {
+  font-family: var(--rl-font-mono);
+  font-weight: var(--rl-w-medium);
+  letter-spacing: var(--rl-tracking-fig);
+  line-height: var(--rl-leading-flat);
+  font-variant-numeric: tabular-nums;
+  color: var(--rl-ink);
+}
+.rl-fig-xl {
+  font-size: var(--rl-fig-xl);
+}
+.rl-fig-lg {
+  font-size: var(--rl-fig-lg);
+}
+.rl-fig-md {
+  font-size: var(--rl-fig-md);
+}
+.rl-fig-sm {
+  font-size: var(--rl-fig-sm);
+}
+
+/* Long-form prose. The ONE place the text budget is uncapped — give it a
+   measure so the line length stays readable. */
+.rl-prose {
+  max-width: var(--rl-measure);
+}
+.rl-prose > * + * {
+  margin-top: 1em;
+}
+
+/* ============================================================================
+   2. LAYOUT AND BANDS
+   Rule 5: sections separate by ground change, not by a rule.
+   ========================================================================= */
+
+.rl-container {
+  width: 100%;
+  max-width: var(--rl-container);
+  margin-inline: auto;
+  padding-inline: var(--rl-gutter);
+}
+
+.rl-container-wide {
+  width: 100%;
+  max-width: var(--rl-container-wide);
+  margin-inline: auto;
+  padding-inline: var(--rl-gutter);
+}
+
+.rl-section {
+  padding-block: var(--rl-section);
+}
+.rl-section-tight {
+  padding-block: var(--rl-section-tight);
+}
+
+/* The bands. Alternate these — never two of the same in a row, which produces
+   an accidental 256px void where a section boundary should be. */
+.rl-band-paper {
+  background: var(--rl-paper);
+}
+.rl-band-canvas {
+  background: var(--rl-canvas);
+}
+.rl-band-linen {
+  background: var(--rl-linen);
+}
+
+/* A dark band. Sets its own ground because .rl-invert only remaps tokens. */
+.rl-invert {
+  background: var(--rl-canvas);
+  color: var(--rl-body);
+}
+
+/* ============================================================================
+   3. SURFACES
+   Rule 3, the one-step rule: an element sits at least one tier from its ground.
+   A bordered card on --rl-inset has a 1.05:1 border and is invisible.
+   ========================================================================= */
+
+/* The base unit. White card — belongs on a canvas or linen band. */
+.rl-card {
+  background: var(--rl-paper);
+  border: 1px solid var(--rl-line);
+  border-radius: var(--rl-r-lg);
+}
+
+/* A tinted panel — belongs INSIDE a white card, or on a paper band. */
+.rl-panel {
+  background: var(--rl-linen);
+  border: 1px solid var(--rl-line);
+  border-radius: var(--rl-r-md);
+}
+
+/* The deepest recess: code blocks, empty states. Note it has NO border —
+   at 1.05:1 the border would not render, so the tier step does the work. */
+.rl-well {
+  background: var(--rl-inset);
+  border-radius: var(--rl-r-md);
+}
+/* A well sitting directly inside a --rl-r-md panel. Radius must decrease as you
+   nest — equal radii nested read as a mistake — and .rl-well's own --rl-r-md
+   would match its container exactly. */
+.rl-well--nested {
+  border-radius: var(--rl-r-sm);
+}
+
+/* Large panel — hero product surface, a full-width feature container. */
+.rl-panel-xl {
+  background: var(--rl-paper);
+  border: 1px solid var(--rl-line);
+  border-radius: var(--rl-r-xl);
+}
+
+/* The house unit. A drawn UI fragment on tint, one sentence below. */
+.rl-bento {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--rl-paper);
+  border: 1px solid var(--rl-line);
+  border-radius: var(--rl-r-lg);
+}
+/* `flex: 1` is not cosmetic. Two bento cards side by side are the same height,
+   but their drawn fragments are not — so without it the split between visual
+   and body lands at a different y in each card and the two titles do not line
+   up across the row. Letting the visual absorb the slack pins every body to the
+   bottom edge, and the extra tinted space reads as breathing room. */
+.rl-bento__visual {
+  flex: 1;
+  min-height: 200px;
+  padding: 24px;
+  background: var(--rl-linen);
+  border-bottom: 1px solid var(--rl-line);
+}
+.rl-bento__body {
+  padding: 24px;
+}
+.rl-bento__body > * + * {
+  margin-top: 8px;
+}
+
+/* Icon card — the bento's sibling, for an ABSTRACT concept with no UI to draw.
+   The accent is legitimate here: it is a MARK, not text, and at 3.39:1 it
+   clears the 3.0 threshold for graphical objects. It would fail as a label. */
+.rl-card-icon {
+  position: relative;
+  overflow: hidden;
+  background: var(--rl-paper);
+  border: 1px solid var(--rl-line);
+  border-radius: var(--rl-r-lg);
+}
+.rl-card-icon__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 256px;
+}
+.rl-card-icon__visual svg {
+  width: 64px;
+  height: 64px;
+  color: var(--rl-accent);
+  stroke-width: 3;
+}
+.rl-card-icon__body {
+  padding: 0 24px 24px;
+}
+.rl-card-icon__body > * + * {
+  margin-top: 8px;
+}
+/* Corner affordance marker. Decorative, so it takes --rl-faint, which is
+   explicitly not-text-safe and therefore correct for exactly this. */
+.rl-card-icon__corner {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: var(--rl-faint);
+}
+
+/* The hero product panel's bloom. ONE per page, behind the panel, never free-
+   floating. Sits behind its parent's content, so the parent needs a stacking
+   context of its own or the bloom paints over the page (pitfalls.md §10). */
+.rl-bloom {
+  position: relative;
+  isolation: isolate;
+}
+.rl-bloom::before {
+  content: "";
+  position: absolute;
+  inset: -12% -8%;
+  z-index: -1;
+  background: var(--rl-bloom);
+  pointer-events: none;
+}
+/* REQUIRED on whichever band contains the bloom. The glow deliberately extends
+   8% past its panel on each side, and at 1280 the container's 40px gutter is
+   narrower than that overhang — so without this the page grows a real
+   horizontal scrollbar. It is invisible at 1440, where the wider margins
+   swallow the overhang, which is exactly why this was only caught by measuring
+   scrollWidth at the second breakpoint.
+
+   `clip`, not `hidden`: `hidden` makes the element a scroll container, which
+   would break `position: sticky` on any descendant. Nothing here is sticky
+   today; `clip` means nothing here can be broken by this rule tomorrow. */
+.rl-bloom-host {
+  overflow-x: clip;
+}
+
+/* The one border meant to be CHOSEN — highlighted plan, selected card.
+   Near-black, not accent: the accent marks focus, not selection. */
+.rl-card-chosen {
+  border-color: var(--rl-line-ink);
+  box-shadow: inset 0 0 0 1px var(--rl-line-ink);
+}
+
+/* Elevation. Rule 7: before adding one, answer what it floats ABOVE.
+   "Nothing, it's in the grid" means it gets a border and no shadow. */
+.rl-lift {
+  box-shadow: var(--rl-lift);
+}
+.rl-lift-panel {
+  box-shadow: var(--rl-lift-panel);
+}
+
+/* ============================================================================
+   4. BUTTONS
+   Rule 4: near-black is the action, the accent is the pointer.
+   Exactly one .rl-btn--primary visible per viewport.
+   ========================================================================= */
+
+.rl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-sm);
+  font-weight: var(--rl-w-medium);
+  letter-spacing: var(--rl-tracking-snug);
+  line-height: var(--rl-leading-flat);
+  border: 1px solid transparent;
+  border-radius: var(--rl-r-pill);
+  cursor: pointer;
+  transition: background-color var(--rl-dur-fast) var(--rl-ease-out), border-color
+    var(--rl-dur-fast) var(--rl-ease-out), color var(--rl-dur-fast) var(--rl-ease-out);
+}
+
+.rl-btn--lg {
+  padding: 13px 26px;
+  font-size: var(--rl-sm);
+}
+
+/* Hover LIGHTENS. On a bright ground a black control going darker reads dead;
+   going lighter reads pressed-ready. */
+.rl-btn--primary {
+  background: var(--rl-action);
+  color: var(--rl-on-action);
+}
+.rl-btn--primary:hover {
+  background: var(--rl-action-hover);
+}
+
+.rl-btn--secondary {
+  background: transparent;
+  border-color: var(--rl-line-strong);
+  color: var(--rl-ink);
+}
+.rl-btn--secondary:hover {
+  background: var(--rl-linen);
+  border-color: var(--rl-ink);
+}
+
+.rl-btn:active {
+  transform: translateY(1px);
+}
+
+.rl-btn:disabled,
+.rl-btn[aria-disabled="true"] {
+  color: var(--rl-faint);
+  background: var(--rl-linen);
+  border-color: var(--rl-line);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* The accent's main job. Appears beside the primary constantly — this pairing
+   IS the CTA block: black button, accent link, nothing else. */
+.rl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-sm);
+  font-weight: var(--rl-w-medium);
+  letter-spacing: var(--rl-tracking-snug);
+  color: var(--rl-accent-text); /* never --rl-accent: that is 3.39:1 */
+  cursor: pointer;
+}
+.rl-link__arrow {
+  transition: transform var(--rl-dur-fast) var(--rl-ease-out);
+}
+.rl-link:hover .rl-link__arrow {
+  transform: translateX(3px);
+}
+
+/* Inline prose link — underlined, because colour alone is not an affordance. */
+.rl-link-inline {
+  color: var(--rl-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rl-accent-line);
+}
+.rl-link-inline:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ============================================================================
+   5. EYEBROWS
+   Pick ONE variant per page, not per section. This page uses the PILL in the
+   hero only, and the plain eyebrow for every section head below it.
+   ========================================================================= */
+
+/* --rl-body, not the shipped --rl-muted. An eyebrow sits above a section head
+   and section heads land on all four grounds; --rl-muted is only AA on paper
+   and canvas, and this page's "How it works" head is on a --rl-linen band where
+   it measured 4.44:1 and failed. --rl-body is safe on every ground and still
+   reads as secondary against the --rl-ink headline it introduces.
+
+   Caught by the contrast audit, not by looking — it photographed fine. */
+.rl-eyebrow {
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-sm);
+  font-weight: var(--rl-w-regular);
+  letter-spacing: var(--rl-tracking-snug);
+  line-height: var(--rl-leading-snug);
+  color: var(--rl-body);
+}
+
+/* NEVER rotate this pill's hue per section — it turns the accent into
+   decoration and rule 4 stops meaning anything. */
+.rl-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-xs);
+  font-weight: var(--rl-w-medium);
+  letter-spacing: var(--rl-tracking-snug);
+  line-height: var(--rl-leading-flat);
+  color: var(--rl-accent-text);
+  background: var(--rl-accent-wash);
+  border-radius: var(--rl-r-pill);
+}
+
+/* Credibility badge — an eyebrow carrying borrowed authority. Deliberately
+   NEUTRAL, not accent: the claim is already doing its own work, and tinting it
+   orange spends the accent on something that does not need it. */
+.rl-badge-credibility {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-sm);
+  font-weight: var(--rl-w-regular);
+  line-height: var(--rl-leading-flat);
+  color: var(--rl-body);
+  background: var(--rl-linen);
+  border: 1px solid var(--rl-line);
+  border-radius: var(--rl-r-pill);
+}
+.rl-badge-credibility__mark {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* The friction-remover under a CTA pair. This is text that EARNS its place:
+   it answers the objection the button just raised. Not filler. */
+.rl-hint {
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-xs);
+  font-weight: var(--rl-w-regular);
+  letter-spacing: var(--rl-tracking-snug);
+  color: var(--rl-muted);
+}
+
+/* ============================================================================
+   6. CHIPS AND STATUS
+   ========================================================================= */
+
+.rl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  font-family: var(--rl-font-mono);
+  font-size: var(--rl-meta-xs);
+  font-weight: var(--rl-w-medium);
+  letter-spacing: var(--rl-tracking-meta);
+  line-height: var(--rl-leading-flat);
+  text-transform: uppercase;
+  /* --rl-body, not the shipped --rl-muted. The neutral chip fills itself with
+     --rl-linen, so its text is ALWAYS on linen no matter which band the chip
+     sits in — and --rl-muted on linen is 4.44:1. The shipped pairing fails by
+     construction rather than by placement, which is why it survives a visual
+     review: every chip on the page measured 4.44 and every one looked fine. */
+  color: var(--rl-body);
+  background: var(--rl-linen);
+  border: 1px solid var(--rl-line);
+  border-radius: var(--rl-r-sm);
+  white-space: nowrap;
+}
+
+.rl-chip--accent {
+  color: var(--rl-accent-text);
+  background: var(--rl-accent-wash);
+  border-color: var(--rl-accent-line);
+}
+
+/* Never place a --critical chip inside an accent-marked card: the two hues are
+   close enough to collide and the status stops reading as a status. */
+.rl-chip--positive {
+  color: var(--rl-positive);
+  background: var(--rl-positive-wash);
+  border-color: transparent;
+}
+.rl-chip--caution {
+  color: var(--rl-caution);
+  background: var(--rl-caution-wash);
+  border-color: transparent;
+}
+.rl-chip--critical {
+  color: var(--rl-critical);
+  background: var(--rl-critical-wash);
+  border-color: transparent;
+}
+.rl-chip--info {
+  color: var(--rl-info);
+  background: var(--rl-info-wash);
+  border-color: transparent;
+}
+
+/* A discarded item goes faint and stops mattering. It does NOT go red — red is
+   a failed state, not a rejected one.
+
+   SHIPPED AS-IS AND DELIBERATELY UNUSED FOR READABLE TEXT. --rl-faint measures
+   3.05:1 on paper and the skill says three times over that it is never text, so
+   using this on a label a visitor is meant to read would fail the contrast
+   audit. Use .rl-struck below wherever the struck-out text still has to be
+   legible; keep this for a genuinely decorative strike. */
+.rl-discarded {
+  color: var(--rl-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--rl-line-strong);
+}
+
+/* The legible sibling of .rl-discarded. Same idiom — a rejected thing is struck
+   through and stops mattering — but at --rl-muted (5.00:1 on paper), so it
+   survives the contrast audit. Only ever on --rl-paper or --rl-canvas: on linen
+   and inset --rl-muted drops to 4.44 and 4.02 and fails. */
+.rl-struck {
+  color: var(--rl-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--rl-line-strong);
+}
+
+/* The only pulsing thing in the system. */
+.rl-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--rl-r-pill);
+  background: var(--rl-accent);
+  flex-shrink: 0;
+}
+.rl-dot--live {
+  animation: rl-pulse 2s var(--rl-ease-inout) infinite;
+}
+@keyframes rl-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--rl-accent-ring);
+  }
+  50% {
+    box-shadow: 0 0 0 5px transparent;
+  }
+}
+
+/* ============================================================================
+   7. SEGMENTED CONTROL
+   The thumb is the one place a shadow does affordance work, not decoration.
+   ========================================================================= */
+
+.rl-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--rl-linen);
+  border-radius: var(--rl-r-pill);
+}
+.rl-segmented__item {
+  padding: 7px 18px;
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-sm);
+  font-weight: var(--rl-w-medium);
+  line-height: var(--rl-leading-flat);
+  color: var(--rl-body);
+  background: transparent;
+  border: 0;
+  border-radius: var(--rl-r-pill);
+  cursor: pointer;
+  transition: background-color var(--rl-dur-fast) var(--rl-ease-out), color var(--rl-dur-fast)
+    var(--rl-ease-out);
+}
+.rl-segmented__item:hover {
+  color: var(--rl-ink);
+}
+.rl-segmented__item[aria-selected="true"] {
+  color: var(--rl-ink);
+  background: var(--rl-paper);
+  box-shadow: var(--rl-lift);
+}
+
+/* ============================================================================
+   8. TABS
+   The active rule is one of the accent's three jobs.
+   ========================================================================= */
+
+.rl-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--rl-line);
+}
+.rl-tabs__item {
+  position: relative;
+  padding: 14px 0;
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-sm);
+  font-weight: var(--rl-w-medium);
+  color: var(--rl-muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--rl-dur-fast) var(--rl-ease-out);
+}
+.rl-tabs__item:hover {
+  color: var(--rl-ink);
+}
+.rl-tabs__item[aria-selected="true"] {
+  color: var(--rl-ink);
+}
+.rl-tabs__item[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--rl-accent);
+}
+
+/* ============================================================================
+   9. ACCORDION
+   Bottom border only, no card. Cards around accordion rows double the border
+   count for nothing.
+   ========================================================================= */
+
+.rl-accordion__row {
+  border-bottom: 1px solid var(--rl-line);
+}
+.rl-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 20px 0;
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-sub);
+  font-weight: var(--rl-w-medium);
+  color: var(--rl-ink);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--rl-dur-fast) var(--rl-ease-out);
+}
+.rl-accordion__trigger:hover {
+  color: var(--rl-accent-text);
+}
+.rl-accordion__icon {
+  flex-shrink: 0;
+  color: var(--rl-muted);
+  transition: transform var(--rl-dur-base) var(--rl-ease-out);
+}
+.rl-accordion__trigger[aria-expanded="true"] .rl-accordion__icon {
+  transform: rotate(45deg);
+}
+.rl-accordion__content {
+  padding-bottom: 20px;
+  max-width: var(--rl-measure);
+}
+
+/* ============================================================================
+   10. INPUTS
+   ========================================================================= */
+
+.rl-input {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-body-size);
+  letter-spacing: var(--rl-tracking-snug);
+  color: var(--rl-ink);
+  background: var(--rl-paper);
+  border: 1px solid var(--rl-line);
+  border-radius: var(--rl-r-md);
+  transition: border-color var(--rl-dur-fast) var(--rl-ease-out), box-shadow var(--rl-dur-fast)
+    var(--rl-ease-out);
+}
+.rl-input::placeholder {
+  color: var(--rl-faint);
+}
+.rl-input:hover {
+  border-color: var(--rl-line-strong);
+}
+.rl-input:focus {
+  outline: none;
+  border-color: var(--rl-accent-line);
+  box-shadow: 0 0 0 3px var(--rl-accent-ring);
+}
+.rl-input[aria-invalid="true"] {
+  border-color: var(--rl-critical);
+}
+
+/* ============================================================================
+   11. ROWS AND LISTS
+   The third tier of the card system — a bordered row inside a tinted panel.
+   ========================================================================= */
+
+.rl-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--rl-paper);
+  border: 1px solid var(--rl-line);
+  border-radius: var(--rl-r-md);
+}
+.rl-row__icon {
+  flex-shrink: 0;
+  color: var(--rl-muted);
+}
+.rl-row--marked {
+  border-color: var(--rl-accent-line);
+}
+
+/* A table that reads as rules, not as a grid of boxes. */
+.rl-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.rl-table th {
+  padding: 10px 12px;
+  font-family: var(--rl-font-mono);
+  font-size: var(--rl-meta);
+  font-weight: var(--rl-w-medium);
+  letter-spacing: var(--rl-tracking-meta);
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--rl-muted);
+  border-bottom: 1px solid var(--rl-line);
+}
+.rl-table td {
+  padding: 12px;
+  font-size: var(--rl-sm);
+  color: var(--rl-body);
+  border-bottom: 1px solid var(--rl-line);
+}
+.rl-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ============================================================================
+   12. STEP / JOURNEY
+   Connector-linked step cards. The connector is a hairline; the active step is
+   accent-marked. This replaces "here's how the flow works" as a paragraph.
+   ========================================================================= */
+
+.rl-steps {
+  position: relative;
+  display: grid;
+  /* 20px, not 16. The connector is only ever visible in the gaps between the
+     cards, so the gap is what decides whether the pattern reads as "linked
+     steps" or as "five cards in a row". */
+  gap: 20px;
+}
+/* The connector sits BEHIND the cards. Note it is on the container, not on a
+   pseudo-element of each card — a per-card connector overhangs the last one.
+
+   --rl-line-strong, not --rl-line. The skill specifies --rl-line here AND puts
+   the step pattern on a --rl-linen band, and those two do not work together:
+   --rl-line on linen measures 1.15:1 and does not render on a real display.
+   Measured, not eyeballed — the connector was confirmed present in the DOM at
+   the correct position and simply invisible. --rl-line-strong is the next tier
+   and reads without becoming a rule in its own right. */
+.rl-steps::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  inset-inline: 12%;
+  height: 1px;
+  background: var(--rl-line-strong);
+  z-index: 0;
+}
+.rl-step {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  background: var(--rl-paper);
+  border: 1px solid var(--rl-line);
+  border-radius: var(--rl-r-md);
+}
+/* DEVIATION FROM THE SHIPPED RECIPE, ON PURPOSE. The skill's version colours
+   this --rl-faint, which measures 3.05:1 on paper — and the same skill says in
+   three separate places that --rl-faint is never text. The step index is text a
+   visitor reads, so it takes --rl-muted (5.00:1 on paper) instead. It still
+   reads as demoted against the step's --rl-ink title, and it now survives the
+   contrast audit, which is a hard gate. Same reasoning as .rl-struck at §6. */
+.rl-step__index {
+  font-family: var(--rl-font-mono);
+  font-size: var(--rl-meta);
+  font-weight: var(--rl-w-medium);
+  letter-spacing: var(--rl-tracking-meta);
+  line-height: var(--rl-leading-meta);
+  color: var(--rl-muted);
+}
+.rl-step--active {
+  border-color: var(--rl-accent-line);
+}
+.rl-step--active .rl-step__index {
+  color: var(--rl-accent-text);
+}
+
+/* ============================================================================
+   13. STAT ROW
+   Oversized figure numerals. Replaces "it's fast / cheap / accurate".
+   ========================================================================= */
+
+.rl-stat__value {
+  font-family: var(--rl-font-mono);
+  font-size: var(--rl-fig-xl);
+  font-weight: var(--rl-w-medium);
+  letter-spacing: var(--rl-tracking-fig);
+  line-height: var(--rl-leading-flat);
+  font-variant-numeric: tabular-nums;
+  color: var(--rl-ink);
+}
+/* The two-line floor keeps every source line in the row on the same baseline.
+   Without it, one label wrapping pushes only its own source down and the row
+   reads as misaligned rather than as a set. */
+.rl-stat__label {
+  margin-top: 8px;
+  min-height: 2lh;
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-sm);
+  line-height: var(--rl-leading-snug);
+  color: var(--rl-body);
+}
+/* A figure without a source is a claim without a receipt. */
+.rl-stat__source {
+  margin-top: 4px;
+  font-family: var(--rl-font-mono);
+  font-size: var(--rl-meta-xs);
+  line-height: var(--rl-leading-meta);
+  letter-spacing: var(--rl-tracking-meta);
+  text-transform: uppercase;
+  color: var(--rl-muted);
+}
+
+/* ============================================================================
+   14. MARQUEE
+   Must carry real information — real logos, real sources. Never filler words.
+   Unused on this page: we have no customers and no investors, and a marquee of
+   invented logos or of the five dimension names would be exactly the filler
+   this recipe forbids. Kept so the next surface does not re-derive it.
+   ========================================================================= */
+
+.rl-marquee {
+  position: relative;
+  overflow: hidden;
+  /* The edge fade. mask-image beats two gradient overlays: an overlay has to
+     know the band colour, so it breaks the moment the section moves.
+
+     THE ONE COMMENTED EXCEPTION TO RULE 1 in this file. The #000 here is not a
+     colour — in a mask it is an alpha value meaning "fully opaque", and it
+     renders nothing. It cannot be tokenised without making the token lie about
+     what it is. A rule-1 grep will flag this line; this comment is the answer. */
+  mask-image: linear-gradient(to right, transparent, #000 96px, #000 calc(100% - 96px), transparent);
+}
+.rl-marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  width: max-content;
+  animation: rl-marquee 42s linear infinite;
+}
+.rl-marquee:hover .rl-marquee__track {
+  animation-play-state: paused;
+}
+@keyframes rl-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  } /* requires the track duplicated once */
+}
+
+/* ============================================================================
+   15. MOTION
+   One reveal recipe, used everywhere. The variety in a Riley page comes from
+   the content, not the choreography.
+   ========================================================================= */
+
+.rl-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--rl-dur-reveal) var(--rl-ease-out), transform var(--rl-dur-reveal)
+    var(--rl-ease-out);
+}
+.rl-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: none;
+}
+/* Stagger by index: style={{ '--rl-i': i }}. Cap the index at 6 — beyond that
+   the last item waits over half a second and the group stops reading as a group.
+   The `, 0` fallback is not decorative: an undefined custom property voids the
+   WHOLE declaration, so without it a missing --rl-i kills transition-delay
+   silently. See pitfalls.md §2. */
+.rl-reveal[style*="--rl-i"] {
+  transition-delay: calc(var(--rl-i, 0) * var(--rl-stagger));
+}
+
+/* ============================================================================
+   16. FOCUS — moved to the END of this file. See §23.
+
+   It cannot live here. `:where(...)` contributes zero specificity, so the rule
+   scores (0,1,0) — exactly the same as any single-class recipe. On a tie the
+   later rule wins, which means every recipe defined BELOW it silently took back
+   the `transition: none` that stops a focus ring fading in.
+
+   Measured: `.rl-header__nav-link` (§18) reported `transition-duration: 0.15s`
+   while focused, where every recipe defined above §16 correctly reported 0s.
+   Harmless today because those recipes only transition `color`, and the ring is
+   an `outline` — but `.rl-input` transitions `box-shadow`, and an input recipe
+   added after §16 would have shipped a focus ring that fades in over 150ms.
+   ========================================================================= */
+
+/* ============================================================================
+   17. REDUCED MOTION
+   Ambient motion stops. Auto-advancing content must resolve to a static FULL
+   state, not a frozen partial one — a reveal stuck at opacity 0 is a blank page.
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-marquee__track,
+  .rl-dot--live {
+    animation: none;
+  }
+  .rl-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  /* The held-back header CTA is a scroll-driven state, not an animation — it
+     must still resolve, so it is not covered by the blanket rule below. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   18. HEADER  — ADDITION
+   ----------------------------------------------------------------------------
+   Why it exists: the skill specifies the button rule ("exactly one primary
+   visible per viewport") and explicitly notes that two references break it by
+   putting a filled CTA in the nav AND in the hero. The stated resolution is to
+   keep the rule and hold the header's CTA back until the hero's has scrolled
+   out — but no recipe was given for the holding-back. This is it.
+
+   pitfalls.md §9: while held back this element still has a bounding box, so a
+   Playwright hover on it times out with "intercepts pointer events". That is
+   correct behaviour, not a bug — scope selectors to `main` when probing.
+   ========================================================================= */
+
+.rl-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--rl-paper);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--rl-dur-base) var(--rl-ease-out), background-color
+    var(--rl-dur-base) var(--rl-ease-out);
+}
+/* The hairline appears only once the page has moved, so the header reads as
+   part of the hero band at rest rather than as a bar sitting on top of it. */
+.rl-header[data-scrolled="true"] {
+  border-bottom-color: var(--rl-line);
+}
+
+.rl-header__nav-link {
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-sm);
+  font-weight: var(--rl-w-regular);
+  letter-spacing: var(--rl-tracking-snug);
+  color: var(--rl-muted);
+  transition: color var(--rl-dur-fast) var(--rl-ease-out);
+}
+.rl-header__nav-link:hover {
+  color: var(--rl-ink);
+}
+
+.rl-header__cta {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--rl-dur-base) var(--rl-ease-out);
+}
+.rl-header__cta[data-shown="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The wordmark's dot is the brand mark. Accent as a MARK, not as text —
+   3.39:1 clears the 3.0 graphical-object threshold, and it would fail as a
+   label. It is the same dot as .rl-dot, at rest. */
+.rl-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--rl-font-sans);
+  font-size: var(--rl-sub);
+  font-weight: var(--rl-w-semibold);
+  letter-spacing: var(--rl-tracking-tight);
+  line-height: var(--rl-leading-flat);
+  color: var(--rl-ink);
+}
+
+/* ============================================================================
+   19. JOURNEY BARS  — ADDITION
+   ----------------------------------------------------------------------------
+   Why it exists: the roadmap's defining rule from executive_summary.md is
+   "estimate the clocks you don't control, milestone the ones you do", and that
+   the two kinds of bar must LOOK different so the reader learns the rule from
+   the picture. There is no recipe for that in the skill — .rl-steps covers a
+   sequence, not overlapping tracks.
+
+   Two bar types, and the difference is the whole point:
+     --clocked  solid, hard-edged, accent, carries a week range. Someone else
+                owns the clock: carrier registration takes 2-3 weeks whether
+                you are brilliant or slow.
+     --open     soft, fading out to nothing, no number. Unknowable duration; a
+                number printed on it would be a lie.
+
+   The accent on --clocked is a focal point, one of its three legitimate jobs:
+   the external clocks are exactly what the chart exists to make you notice.
+   ========================================================================= */
+
+.rl-track {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+/* --rl-body, not --rl-muted: this fragment sits on --rl-linen inside a bento
+   visual, where --rl-muted drops to 4.44:1 and fails AA. --rl-body is 6.95
+   there and safe on all four grounds. */
+.rl-track__label {
+  font-family: var(--rl-font-mono);
+  font-size: var(--rl-meta-sm);
+  font-weight: var(--rl-w-medium);
+  letter-spacing: var(--rl-tracking-meta);
+  line-height: var(--rl-leading-meta);
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--rl-body);
+}
+.rl-track__lane {
+  position: relative;
+  height: 18px;
+}
+.rl-bar {
+  position: absolute;
+  top: 0;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  padding-inline: 8px;
+  border-radius: var(--rl-r-sm);
+}
+/* Someone else owns this clock. Hard edges, a real range, accent fill. */
+.rl-bar--clocked {
+  background: var(--rl-accent);
+}
+.rl-bar__weeks {
+  font-family: var(--rl-font-mono);
+  font-size: var(--rl-meta-xs);
+  font-weight: var(--rl-w-medium);
+  letter-spacing: var(--rl-tracking-meta);
+  line-height: var(--rl-leading-flat);
+  /* On --rl-accent this is the one fill in the system that carries text, and
+     near-black on #F05A28 measures 5.26:1 — it passes where white (3.39) does
+     not. This is why the label is ink and not --rl-on-action. */
+  color: var(--rl-ink);
+}
+/* You own this clock and cannot know its length. Soft, open-ended, no number. */
+.rl-bar--open {
+  background: linear-gradient(to right, var(--rl-line-strong), transparent);
+  border-radius: var(--rl-r-sm) 0 0 var(--rl-r-sm);
+}
+/* A milestone is a moment, not a duration — a mark above the lane. */
+.rl-milestone {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--rl-ink);
+}
+.rl-milestone::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -2px;
+  width: 5px;
+  height: 5px;
+  background: var(--rl-ink);
+  transform: rotate(45deg);
+}
+
+/* ============================================================================
+   20. SWAP ROW  — ADDITION
+   ----------------------------------------------------------------------------
+   Why it exists: media.md §4 names "two-column mapping" as the diagram for a
+   before/after or an input/output, and says to resist labelling both columns
+   because the shape says it. It gives no recipe. This is that shape at row
+   scale — used once, for the band that says what this product refuses to do
+   and what it hands you instead.
+
+   The struck-out left cell is .rl-struck (--rl-muted, 5.00:1 on paper), NOT
+   .rl-discarded (--rl-faint, 3.05:1) — see the note at §6. A visitor has to be
+   able to read what we are declining to do, or the argument does not land.
+   ========================================================================= */
+
+.rl-swap {
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--rl-line);
+}
+.rl-swap:last-child {
+  border-bottom: 0;
+}
+/* --rl-muted rather than --rl-faint. Inside a .rl-invert band --rl-faint is
+   2.50:1, which misses even the 3.0 threshold for a graphical object. */
+.rl-swap__arrow {
+  color: var(--rl-muted);
+  justify-self: center;
+}
+
+/* ============================================================================
+   21. FOOTER WORDMARK  — ADDITION, AND THE ONE TYPE-SCALE EXCEPTION
+   ----------------------------------------------------------------------------
+   The footer shape was supplied by the user as a reference: a compact link row
+   and meta at the top, a hairline, then one enormous wordmark bled to the
+   container edges as the page's last gesture.
+
+   THE EXCEPTION: this is sized to the container, not to the 16-step scale, and
+   it cannot be otherwise — the whole gesture is "as wide as the page". It is
+   named `rl-watermark` because that is the class the skill's own type-scale
+   audit already exempts by name (SKILL.md §"Closing the scale":
+   `const EXEMPT = /rl-watermark/`). It is unrepeatable: one per site, in the
+   footer, and if a second consumer ever appears this is a missing token rather
+   than an exception.
+
+   It is decorative, not informational — the real wordmark is in the header and
+   in the footer's own link row — so it takes aria-hidden and its colour is a
+   hairline tone rather than a text tone.
+   ========================================================================= */
+
+.rl-watermark {
+  display: block;
+  width: 100%;
+  font-family: var(--rl-font-sans);
+  /* Sized to the container, not to the scale — see the note above. "VALIDATOR"
+     is nine uppercase glyphs whose advances sum to ~5.22em at this tracking, so
+     100 / 5.22 ≈ 19.2cqw lands it flush with both container edges at every
+     width. Measured in the browser with a Range over the text node, not
+     estimated from the metrics. Change the word and this number changes with
+     it — the frame clips, so a wrong value silently crops a letter. */
+  font-size: 19.2cqw;
+  font-weight: var(--rl-w-semibold);
+  letter-spacing: var(--rl-tracking-display);
+  line-height: var(--rl-leading-flat);
+  /* --rl-faint is the system's "decorative marks, never text" tone, which is
+     exactly what this is: aria-hidden, carrying no information, with the
+     readable wordmark in the header and in the footer's own link row.
+
+     IT WILL BE FLAGGED BY THE CONTRAST AUDIT at roughly 2.9:1, and that is
+     expected rather than a bug to fix. WCAG's non-text contrast minimum applies
+     to objects required to understand the content; a decorative watermark that
+     is hidden from assistive technology is not one. Exempt it there the same
+     way the type-scale audit already exempts `rl-watermark` by name — do not
+     darken it until it passes, which would turn a watermark into a headline. */
+  color: var(--rl-faint);
+  user-select: none;
+  white-space: nowrap;
+}
+.rl-watermark__frame {
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+/* ============================================================================
+   22. HAIRLINE AND TONE HELPERS  — ADDITION
+   ----------------------------------------------------------------------------
+   Why these exist: Tailwind is layout-only here, which leaves no way to put a
+   hairline or a text tone on an element at the call site — `border-b` resolves
+   to `currentColor` in Tailwind v4, and `text-[#57514A]` is rule 1 broken.
+
+   The drawn UI fragments need both constantly: a chrome bar wants a bottom
+   hairline, a field value wants --rl-ink while its label wants --rl-muted.
+   Without these, every fragment would need a bespoke named recipe for each of
+   its internal divisions, which is more surface area for less clarity.
+
+   This is the complete set. It is not a general-purpose utility layer — if you
+   find yourself wanting a fifth tone, that is a missing token or a missing
+   component, not a missing helper.
+   ========================================================================= */
+
+.rl-line-t {
+  border-top: 1px solid var(--rl-line);
+}
+.rl-line-b {
+  border-bottom: 1px solid var(--rl-line);
+}
+.rl-line-r {
+  border-right: 1px solid var(--rl-line);
+}
+.rl-hr {
+  height: 1px;
+  background: var(--rl-line);
+  border: 0;
+}
+
+.rl-t-ink {
+  color: var(--rl-ink);
+}
+.rl-t-body {
+  color: var(--rl-body);
+}
+/* AA on --rl-paper (5.00) and --rl-canvas (4.75) ONLY. On --rl-linen it is 4.44
+   and on --rl-inset 4.02 — both fail. Use .rl-t-body on the two darker grounds. */
+.rl-t-muted {
+  color: var(--rl-muted);
+}
+.rl-t-accent {
+  color: var(--rl-accent-text);
+}
+/* Never text. Decorative marks, icon strokes and separators only. */
+.rl-t-faint {
+  color: var(--rl-faint);
+}
+
+/* ============================================================================
+   23. FOCUS  — MUST BE THE LAST RULE IN THIS FILE
+   ----------------------------------------------------------------------------
+   Rings must not inherit a hover transition: a ring that fades in over 150ms
+   reads as lag and is a real usability bug for keyboard users. Every
+   interactive element gets this at BUILD time, not in a polish pass.
+
+   `:where()` keeps the specificity at (0,1,0) on purpose, so a component can
+   still opt out deliberately. The cost of that low specificity is that this
+   block only beats a same-specificity recipe by SOURCE ORDER — which is why it
+   is pinned here rather than sitting in the middle of the file. Anything added
+   after this point takes the ring back. Add new recipes ABOVE §23.
+   ========================================================================= */
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--rl-accent);
+  outline-offset: 2px;
+  border-radius: var(--rl-r-sm);
+  transition: none;
+}
+
+::selection {
+  background: var(--rl-accent-wash);
+  color: var(--rl-ink);
+}
